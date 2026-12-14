@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="V Monishkumar - Computer Science Engineering Student Portfolio">
+<title>V Monishkumar | Portfolio</title>
+
+<style>
+:root {
+  --bg: #f4f7fc;
+  --card: #ffffff;
+  --text: #263247;
+  --muted: #66748a;
+  --line: #dce4ef;
+  --accent: #5276c7;
+  --accent2: #8a9ed8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: rgba(244,247,252,.90);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.navlinks {
+  display: flex;
+  gap: 26px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.navlinks a:hover {
+  color: var(--text);
+}
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding-top: 72px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.kicker {
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: .98;
+  margin: 18px 0;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--muted);
+}
+
+.lead {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 700px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 13px 19px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.profile-card {
+  background: linear-gradient(145deg, #ffffff, #edf2fa);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 34px;
+  text-align: center;
+}
+
+.avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+  font-size: 46px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+}
+
+.profile-card h2 {
+  font-size: 24px;
+}
+
+.profile-card p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.socials a {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+section {
+  padding: 105px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  margin-bottom: 38px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h2.section-title {
+  font-size: 42px;
+  line-height: 1.1;
+  margin-top: 8px;
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 720px;
+  margin-top: 12px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 40px;
+}
+
+.about-text {
+  font-size: 18px;
+  color: #46546a;
+}
+
+.focus-grid,
+.skills-grid,
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.card h3 {
+  margin-bottom: 7px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.skill-group {
+  margin-top: 22px;
+}
+
+.skill-group h3 {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f8faff;
+  font-size: 13px;
+}
+
+.timeline {
+  border-left: 1px solid var(--line);
+  margin-left: 8px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 34px 30px;
+}
+
+.timeline-item:before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.meta {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.project-number {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.project-card h3 {
+  font-size: 27px;
+  margin: 10px 0;
+}
+
+.project-card p {
+  color: var(--muted);
+}
+
+.project-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.pill {
+  font-size: 12px;
+  border: 1px solid var(--line);
+  padding: 6px 9px;
+  border-radius: 999px;
+}
+
+.cert-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cert h3 {
+  font-size: 16px;
+}
+
+.cert p {
+  margin-top: 5px;
+}
+
+.contact-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.contact-item {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--card);
+}
+
+.contact-item small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+footer {
+  padding: 35px 0;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+@media(max-width:800px) {
+  .navlinks {
+    display: none;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .project-grid,
+  .contact-box {
+    grid-template-columns: 1fr;
+  }
+
+  .focus-grid,
+  .skills-grid,
+  .cert-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  h2.section-title {
+    font-size: 34px;
+  }
+
+  .hero {
+    padding-top: 110px;
+    padding-bottom: 70px;
+  }
+}
+
+@media(max-width:520px) {
+  .focus-grid,
+  .skills-grid,
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 52px;
+  }
+
+  .profile-card {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container navbar">
+    <a class="logo" href="#home">V<span> </span>MONISHKUMAR</a>
+
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certificates</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="kicker">Computer Science Engineering Student</div>
+
+      <h1>
+        V Monishkumar
+        <span>SoftwareDeveloper</span>
+      </h1>
+
+      <p class="lead">
+        A goal-oriented Computer Science Engineering fresher with strong fundamentals in Python, web development, machine learning and artificial intelligence, interested in real-world software projects.
+      </p>
+
+      <div class="buttons">
+        <a class="btn primary" href="#projects">View My Projects</a>
+        <a class="btn" href="#contact">Let's Connect</a>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="avatar">MK</div>
+      
+      <h2>V Monishkumar</h2>
+      <p>B.E. Computer Science & Engineering</p>
+
+      <div class="socials">
+        <a href="https://linkedin.com/in/monishkumar-2711-mk" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Monish27mk" target="_blank">GitHub</a>
+        <a href="mailto:vmonishkumar38@gmail.com">Email</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">01 — About</div>
+    <h2 class="section-title">A little about me.</h2>
+  </div>
+
+  <div class="about-grid">
+
+    <p class="about-text">
+      I am a motivated and detail-oriented Computer Science Engineering fresher with a strong background in Python, Web Development, Machine Learning and Artificial Intelligence. I have strong fundamentals in programming, data structures and software development, and I am interested in applying my academic knowledge to real-world projects and contributing to innovative solutions in the IT industry.
+    </p>
+
+    <div class="focus-grid" style="grid-template-columns:1fr">
+
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>Frontend technologies and modern web application fundamentals.</p>
+      </div>
+
+      <div class="card">
+        <h3>ML & AI</h3>
+        <p>Machine learning and artificial intelligence fundamentals.</p>
+      </div>
+
+      <div class="card">
+        <h3>Data Base Management Systems</h3>
+        <p>MySQL, database management, operating systems and DBMS fundamentals.</p>
+      </div>
+
+      <div class="card">
+        <h3>DJango</h3>
+        <p>Learn Python-based web development using Django framework, HTML, CSS and JavaScript.</p>
+        <p>Understand DJango views, URL routing, templates, forms and backend application development..</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">02 — Skills</div>
+    <h2 class="section-title">Tools I work with.</h2>
+  </div>
+
+  <div class="skills-grid">
+
+    <div class="card">
+      <h3>Programming</h3>
+      <div class="tags">
+        <span class="tag">C ,C++</span>
+        <span class="tag">Python </span>
+        <span class="tag">Java</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Web Development</h3>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">DJango</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Database & Libraries</h3>
+      <div class="tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Pandas</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="skill-group">
+    <h3>Soft Skills</h3>
+    <div class="tags">
+      <span class="tag">Communication</span>
+      <span class="tag">Confidence</span>
+      <span class="tag">Punctuality</span>
+      <span class="tag">Teamwork</span>
+      <span class="tag">Analytical Thinking</span>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<section id="education">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">03 — Education</div>
+    <h2 class="section-title">Academic journey.</h2>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="meta">B.E. — Computer Science and Engineering</div>
+      <h3>Global Institute of Engineering and Technology</h3>
+      <p class="muted">CGPA: 8.1</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="meta">Higher Secondary Certificate — HSC</div>
+      <h3>National Higher Secondary School, Gudiyattam, Vellore</h3>
+      <p class="muted">Aggregate: 63%</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section id="experience">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">04 — Experience</div>
+    <h2 class="section-title">Internship experience.</h2>
+  </div>
+
+  <div class="card">
+    <div class="meta">SOFTWARE DEVELOPMENT INTERN</div>
+
+    <h3 style="font-size:28px;margin:8px 0">
+      Astrawin Private Limited, Chennai
+    </h3>
+
+    <p class="muted">
+      Gained hands-on experience building web applications and learning core software development principles.
+    </p>
+
+    <div class="tags" style="margin-top:20px">
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">React JS</span>
+    </div>
+  </div>
+
+    
+    <div class="tags" style="margin-top:20px">
+      <span class="tag">Python</span>
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">Django</span>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">05 — Projects</div>
+    <h2 class="section-title">Selected work.</h2>
+    <p class="section-intro">
+      Academic projects listed in my resume. Detailed technologies and individual contributions can be added when available.
+    </p>
+  </div>
+
+  <div class="project-grid">
+
+    <article class="card project-card">
+      <div>
+        <div class="project-number">01 / ACADEMIC MINI PROJECT</div>
+        <h3>Minimalist Recipe Sharing App</h3>
+        <p>
+          A minimalist recipe-sharing app project developed under Naan Mudhalvan.
+        </p>
+      </div>
+
+      <div class="project-footer">
+        <span class="pill">Naan Mudhalvan</span>
+        <span class="pill">UI/UX App</span>
+      </div>
+    </article>
+
+    <article class="card project-card">
+      <div>
+        <div class="project-number">02 / HACKATHON</div>
+        <h3>Phishing Detection System</h3>
+        <p>
+          A phishing detection system project developed as part of a hackathon.
+        </p>
+      </div>
+
+      <div class="project-footer">
+        <span class="pill">Hackathon</span>
+        <span class="pill">Detection</span>
+      </div>
+    </article>
+
+     <article class="card project-card">
+      <div>
+        <div class="project-number">03 / INTERN PROJECT</div>
+        <h3>Online Shopping Mart</h3>
+        <p>
+          A Collections of Dressess,Grocries,Vegetables,etc.. project developed as part this Intern.
+        </p>
+      </div>
+
+      <div class="project-footer">
+        <span class="pill">Grocries </span>
+        <span class="pill">Dressess</span>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<section id="certifications">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">06 — Certifications</div>
+    <h2 class="section-title">Learning & certifications.</h2>
+  </div>
+
+  <div class="cert-grid">
+
+    <div class="card cert">
+      <h3>Software Development</h3>
+      <p>Astrawin</p>
+    </div>
+
+
+    <div class="card cert">
+      <h3>Java & Spring Boot Essentials</h3>
+      <p>L&T EduTech</p>
+    </div>
+
+
+    <div class="card cert">
+      <h3>Responsive Web Design</h3>
+      <p>L&T EduTech</p>
+    </div>
+
+    <div class="card cert">
+      <h3>UI/UX Design</h3>
+      <p>Naan Mudhalvan</p>
+    </div>
+
+    <div class="card cert">
+      <h3>Big Data Course</h3>
+      <p>Samsung Innovation Campus</p>
+    </div>
+
+    <div class="card cert">
+      <h3>Gen AI Powered Data Analytics Job Simulation</h3>
+      <p>TATA Micro Internship</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">07 — Contact</div>
+    <h2 class="section-title">Let's connect.</h2>
+
+    <p class="section-intro">
+      Open to opportunities where I can apply my technical knowledge, develop my skills and contribute to real-world IT projects.
+    </p>
+  </div>
+
+  <div class="contact-box">
+
+    <a class="contact-item" href="mailto:vmonishkumar38@gmail.com">
+      <small>Email</small>
+      vmonishkumar38@gmail.com
+    </a>
+
+    
+
+    <a class="contact-item" href="https://linkedin.com/in/monishkumar-2711-mk" target="_blank">
+      <small>LinkedIn</small>
+      linkedin.com/in/monishkumar-2711-mk
+    </a>
+
+    <a class="contact-item" href="https://github.com/Monish27mk" target="_blank">
+      <small>GitHub</small>
+      github.com/Monish27mk
+    </a>
+
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Monishkumar V · Tamil • English
+  </div>
+</footer>
+
+</body>
+</html>
